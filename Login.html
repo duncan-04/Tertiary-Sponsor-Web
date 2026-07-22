@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — Bokamoso</title>
+<meta name="description" content="Log in to your Bokamoso account to apply for and track tertiary sponsorships in Botswana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#EDE3C8; --sand-dark:#E0D3AC; --charcoal:#211F1A; --charcoal-soft:#3A362C;
+    --sky:#3E8FC4; --sky-dark:#2C6E9E; --gold:#C6952E; --gold-soft:#EAD7A8;
+    --green:#5B7A4C; --green-soft:#DCE6D3; --cream:#FAF7EF; --line:rgba(33,31,26,0.14);
+    --error:#B3441E;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; font-family:'Inter',sans-serif; background:var(--sand); color:var(--charcoal); line-height:1.5;}
+  .disp{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  header{position:sticky; top:0; z-index:40; background:var(--sand); border-bottom:1.5px solid var(--line);}
+  .navbar{display:flex; align-items:center; justify-content:space-between; padding:14px 24px;}
+  .brand{display:flex; align-items:center; gap:8px; font-weight:700; font-size:20px;}
+  .brand svg{color:var(--sky);}
+  .nav-links{display:flex; align-items:center; gap:28px; font-size:14px;}
+  .nav-links a:hover{color:var(--sky-dark);}
+  .btn{font-family:'Space Grotesk',sans-serif; font-weight:600; cursor:pointer; border:none; border-radius:8px; padding:10px 18px; font-size:14px; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:transform .15s ease, background .15s ease;}
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--sky); color:#fff; width:100%;}
+  .btn-primary:hover{background:var(--sky-dark);}
+  .btn-ghost{background:transparent; border:1.5px solid var(--charcoal); color:var(--charcoal);}
+  .btn-ghost:hover{background:var(--charcoal); color:var(--sand);}
+
+  main{display:flex; align-items:center; justify-content:center; padding:56px 24px; min-height:calc(100vh - 140px);}
+  .auth-card{width:100%; max-width:420px; background:var(--cream); border:1.5px solid var(--line); border-radius:16px; padding:36px;}
+  .auth-icon{width:44px; height:44px; border-radius:12px; background:rgba(62,143,196,0.14); display:flex; align-items:center; justify-content:center; color:var(--sky-dark); margin-bottom:18px;}
+  .auth-title{font-size:24px; font-weight:700; margin:0 0 6px;}
+  .auth-sub{font-size:14px; color:var(--charcoal-soft); margin-bottom:26px;}
+
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:12.5px; font-weight:600; color:var(--charcoal-soft); margin-bottom:6px;}
+  .input-wrap{position:relative;}
+  .input-wrap svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--charcoal-soft); pointer-events:none;}
+  input[type="email"], input[type="password"], input[type="text"]{
+    width:100%; font-family:'Inter',sans-serif; font-size:14px; border:1.5px solid var(--line);
+    background:#fff; border-radius:8px; padding:11px 12px 11px 38px; color:var(--charcoal);
+  }
+  input:focus{outline:none; border-color:var(--sky);}
+  .row-between{display:flex; align-items:center; justify-content:space-between; font-size:13px; margin-bottom:22px;}
+  .checkbox-row{display:flex; align-items:center; gap:7px; color:var(--charcoal-soft);}
+  .forgot-link{color:var(--sky-dark); font-weight:500;}
+  .forgot-link:hover{text-decoration:underline;}
+
+  .error-box{display:none; background:rgba(179,68,30,0.1); border:1.5px solid rgba(179,68,30,0.3); color:var(--error); font-size:13px; padding:10px 12px; border-radius:8px; margin-bottom:16px;}
+  .error-box.show{display:block;}
+
+  .divider{display:flex; align-items:center; gap:12px; margin:24px 0; font-size:12.5px; color:var(--charcoal-soft);}
+  .divider::before, .divider::after{content:""; flex:1; height:1px; background:var(--line);}
+
+  .signup-line{text-align:center; font-size:14px; color:var(--charcoal-soft); margin-top:22px;}
+  .signup-line a{color:var(--sky-dark); font-weight:600;}
+  .signup-line a:hover{text-decoration:underline;}
+
+  footer{border-top:1.5px solid var(--line); padding:24px 24px; text-align:center;}
+  .footer-note{font-size:12.5px; color:var(--charcoal-soft);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <a href="index.html" class="brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>
+      <span class="disp">Bokamoso</span>
+    </a>
+    <nav class="nav-links">
+      <a href="sponsorships.html">Sponsorships</a>
+      <a href="about.html">About</a>
+      <a href="signup.html" class="btn btn-ghost" style="padding:8px 16px;">Create account</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="auth-card">
+    <div class="auth-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <h1 class="auth-title disp">Welcome back</h1>
+    <p class="auth-sub">Log in to continue your sponsorship applications.</p>
+
+    <div class="error-box" id="errorBox">Please enter both your email and password.</div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <div class="input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+      </div>
+
+      <div class="row-between">
+        <label class="checkbox-row">
+          <input type="checkbox" id="remember" style="width:auto;">
+          Remember me
+        </label>
+        <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+
+    <div class="divider">or</div>
+
+    <p class="signup-line">Don't have an account? <a href="signup.html">Create one</a></p>
+  </div>
+</main>
+
+<footer>
+  <p class="footer-note">A tertiary sponsorship application platform for Botswana.</p>
+</footer>
+
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value.trim();
+    var errorBox = document.getElementById('errorBox');
+
+    if (!email || !password) {
+      errorBox.textContent = 'Please enter both your email and password.';
+      errorBox.classList.add('show');
+      return;
+    }
+
+    errorBox.classList.remove('show');
+    // No backend is connected yet — wire this up to your auth API.
+    window.location.href = 'dashboard.html';
+  });
+</script>
+
+</body>
+</html>
