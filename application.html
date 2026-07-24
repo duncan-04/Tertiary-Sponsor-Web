@@ -1,1 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply — Department of Tertiary Education Financing</title>
+<meta name="description" content="Apply for a tertiary sponsorship with the Department of Tertiary Education Financing, Botswana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#EDE3C8; --sand-dark:#E0D3AC; --charcoal:#211F1A; --charcoal-soft:#3A362C;
+    --sky:#3E8FC4; --sky-dark:#2C6E9E; --gold:#C6952E; --gold-soft:#EAD7A8;
+    --green:#5B7A4C; --green-soft:#DCE6D3; --cream:#FAF7EF; --line:rgba(33,31,26,0.14);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; font-family:'Inter',sans-serif; background:var(--sand); color:var(--charcoal); line-height:1.5;}
+  .disp{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
 
+  /* nav */
+  header{position:sticky; top:0; z-index:40; background:var(--sand); border-bottom:1.5px solid var(--line);}
+  .navbar{display:flex; align-items:center; justify-content:space-between; padding:14px 24px;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand svg{color:var(--sky); flex-shrink:0;}
+  .brand-text{display:flex; flex-direction:column; line-height:1.2;}
+  .brand-name{font-weight:700; font-size:18px;}
+  .brand-sub{font-size:10px; color:var(--charcoal-soft); font-weight:600; letter-spacing:0.04em; text-transform:uppercase;}
+  .nav-links{display:flex; align-items:center; gap:28px; font-size:14px;}
+  .nav-links a:hover{color:var(--sky-dark);}
+
+  .btn{font-family:'Space Grotesk',sans-serif; font-weight:600; cursor:pointer; border:none; border-radius:8px; padding:11px 20px; font-size:14px; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:transform .15s ease, background .15s ease, opacity .15s ease;}
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--sky); color:#fff;}
+  .btn-primary:hover{background:var(--sky-dark);}
+  .btn-primary:disabled{opacity:0.45; cursor:not-allowed;}
+  .btn-primary:disabled:hover{background:var(--sky);}
+  .btn-gold{background:var(--gold); color:var(--charcoal);}
+  .btn-gold:hover{background:#b3831f;}
+  .btn-ghost{background:transparent; border:1.5px solid var(--charcoal); color:var(--charcoal);}
+  .btn-ghost:hover{background:var(--charcoal); color:var(--sand);}
+  .btn-ghost:disabled{opacity:0.35; cursor:not-allowed;}
+  .btn-ghost:disabled:hover{background:transparent; color:var(--charcoal);}
+
+  /* page header */
+  .page-head{text-align:center; padding:44px 24px 8px;}
+  .page-head h1{font-size:30px; font-weight:700; margin:0 0 6px;}
+  .page-head p{color:var(--charcoal-soft); font-size:14px; margin:0;}
+
+  /* rain gauge progress */
+  .gauge{display:flex; align-items:center; justify-content:center; gap:10px; padding:22px 24px 8px;}
+  .drop{transition: all .4s cubic-bezier(.34,1.56,.64,1);}
+  .step-label{text-align:center; font-size:12.5px; color:var(--charcoal-soft); margin-bottom:28px; font-family:'IBM Plex Mono',monospace;}
+
+  /* form card */
+  main{padding:0 24px 64px;}
+  .form-card{max-width:720px; margin:0 auto; background:var(--cream); border:1.5px solid var(--line); border-radius:16px; padding:32px;}
+  .section-title{display:flex; align-items:center; gap:8px; font-size:17px; font-weight:700; margin-bottom:20px;}
+  .section-title svg{color:var(--sky-dark);}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .field{margin-bottom:0;}
+  .field.full{grid-column:1 / -1;}
+  .field label{display:block; font-size:12.5px; font-weight:600; color:var(--charcoal-soft); margin-bottom:6px;}
+  .field .hint{font-weight:400; font-size:11.5px; color:var(--charcoal-soft); text-transform:none; letter-spacing:0;}
+  input, select, textarea{
+    width:100%; font-family:'Inter',sans-serif; font-size:14px; border:1.5px solid var(--line);
+    background:#fff; border-radius:8px; padding:10px 12px; color:var(--charcoal);
+  }
+  textarea{resize:vertical; min-height:90px;}
+  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--sky);}
+  .error-text{display:none; color:#B3441E; font-size:12px; margin-top:5px;}
+  .field.invalid input, .field.invalid select, .field.invalid textarea{border-color:#B3441E;}
+  .field.invalid .error-text{display:block;}
+
+  .doc-note{font-size:13px; color:var(--charcoal-soft); margin:-8px 0 18px; line-height:1.5;}
+
+  .review-box{margin-top:22px; padding:16px; background:var(--sand); border-radius:10px; border:1.5px solid var(--line);}
+  .review-title{font-weight:700; font-size:14px; margin-bottom:8px;}
+  .review-line{display:flex; justify-content:space-between; font-size:13px; padding:4px 0; gap:12px;}
+  .review-line span:first-child{color:var(--charcoal-soft); flex-shrink:0;}
+  .review-line span:last-child{font-weight:500; text-align:right;}
+
+  .form-nav{display:flex; justify-content:space-between; margin-top:28px;}
+
+  .confirm{max-width:480px; margin:0 auto; background:var(--cream); border:1.5px solid var(--line); border-radius:16px; padding:44px; text-align:center;}
+  .confirm svg{color:var(--green);}
+  .confirm h2{font-size:24px; font-weight:700; margin:14px 0 6px;}
+  .confirm .ref{font-size:20px; font-weight:700; letter-spacing:1px; margin-top:6px;}
+  .confirm p{color:var(--charcoal-soft); font-size:13.5px; line-height:1.55;}
+
+  footer{border-top:1.5px solid var(--line); padding:24px; text-align:center;}
+  .footer-note{font-size:12.5px; color:var(--charcoal-soft);}
+
+  @media (max-width:720px){
+    .grid2{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    .form-card, .confirm{padding:22px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <a href="index.html" class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>
+      <span class="brand-text">
+        <span class="disp brand-name">DTEF</span>
+        <span class="brand-sub">Tertiary Education Financing</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a href="sponsorships.html">Sponsorships</a>
+      <a href="application.html" style="color:var(--sky-dark);">Apply</a>
+      <a href="dashboard.html">My applications</a>
+      <a href="about.html">About</a>
+      <a href="login.html" class="btn btn-ghost" style="padding:8px 16px;">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<div id="formView">
+  <div class="page-head">
+    <h1 class="disp">Apply for sponsorship</h1>
+    <p>Four short steps. Your progress fills the gauge below.</p>
+  </div>
+
+  <div class="gauge" id="gauge"></div>
+  <div class="step-label" id="stepLabel">STEP 1 OF 4 — PERSONAL DETAILS</div>
+
+  <main>
+    <div class="form-card">
+
+      <!-- STEP 1 -->
+      <div class="step-panel" data-step="1">
+        <div class="section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Personal details
+        </div>
+        <div class="grid2">
+          <div class="field" data-required>
+            <label>Full name</label>
+            <input type="text" id="fullName" placeholder="Kabelo Motsumi">
+            <div class="error-text">Please enter your full name.</div>
+          </div>
+          <div class="field" data-required>
+            <label>Omang number</label>
+            <input type="text" id="omang" placeholder="123456789">
+            <div class="error-text">Please enter your Omang number.</div>
+          </div>
+          <div class="field" data-required>
+            <label>Date of birth</label>
+            <input type="date" id="dob">
+            <div class="error-text">Please enter your date of birth.</div>
+          </div>
+          <div class="field">
+            <label>Gender</label>
+            <select id="gender">
+              <option value="">Select</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="field" data-required>
+            <label>Phone number</label>
+            <input type="text" id="phone" placeholder="+267 71 234 567">
+            <div class="error-text">Please enter a phone number.</div>
+          </div>
+          <div class="field" data-required>
+            <label>Email</label>
+            <input type="email" id="email" placeholder="you@example.com">
+            <div class="error-text">Please enter a valid email address.</div>
+          </div>
+          <div class="field full">
+            <label>Home district</label>
+            <select id="district">
+              <option>Gaborone</option><option>Francistown</option><option>Maun</option>
+              <option>Kasane</option><option>Serowe</option><option>Molepolole</option>
+              <option>Kanye</option><option>Mahalapye</option><option>Palapye</option>
+              <option>Lobatse</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-panel" data-step="2" style="display:none;">
+        <div class="section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Academic background
+        </div>
+        <div class="grid2">
+          <div class="field" data-required>
+            <label>Highest qualification completed</label>
+            <input type="text" id="qualification" placeholder="BGCSE">
+            <div class="error-text">Please enter your highest qualification.</div>
+          </div>
+          <div class="field" data-required>
+            <label>School / institution attended</label>
+            <input type="text" id="school" placeholder="Gaborone Senior Secondary">
+            <div class="error-text">Please enter your school or institution.</div>
+          </div>
+          <div class="field full">
+            <label>Intended level of study</label>
+            <select id="intendedLevel">
+              <option>Certificate</option><option>Diploma</option><option selected>Degree</option><option>Postgraduate</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Key grades / subjects</label>
+            <textarea id="grades" placeholder="Mathematics A, Physics B, English A..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-panel" data-step="3" style="display:none;">
+        <div class="section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 21 7 3 7"/></svg>
+          Sponsorship and programme
+        </div>
+        <div class="grid2">
+          <div class="field full" data-required>
+            <label>Sponsorship fund</label>
+            <select id="sponsorshipId">
+              <option value="">Select a sponsorship</option>
+              <option value="1">Debswana Merit Scholarship — Debswana Diamond Company</option>
+              <option value="2">DTEF Local Tertiary Grant — Dept. of Tertiary Education Financing</option>
+              <option value="3">BIUST Science Excellence Award — BIUST Foundation</option>
+              <option value="4">BEC Vocational Trust Bursary — Botswana Examinations Council</option>
+              <option value="5">Stanbic Future Leaders Fund — Stanbic Bank Botswana</option>
+              <option value="6">Ministry of Health Nursing Sponsorship — Ministry of Health &amp; Wellness</option>
+              <option value="7">Botho Community Access Award — Botho University Trust</option>
+              <option value="8">Okavango Conservation Research Grant — Botswana Wildlife Trust</option>
+            </select>
+            <div class="error-text">Please select a sponsorship fund.</div>
+          </div>
+          <div class="field" data-required>
+            <label>Institution you plan to attend</label>
+            <input type="text" id="institution" placeholder="University of Botswana">
+            <div class="error-text">Please enter your intended institution.</div>
+          </div>
+          <div class="field" data-required>
+            <label>Programme of study</label>
+            <input type="text" id="programme" placeholder="BSc Civil Engineering">
+            <div class="error-text">Please enter your intended programme.</div>
+          </div>
+          <div class="field full" data-required>
+            <label>Why do you deserve this sponsorship?</label>
+            <textarea id="motivation" placeholder="Tell us about your goals and circumstances..."></textarea>
+            <div class="error-text">Please write at least a short motivation statement.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-panel" data-step="4" style="display:none;">
+        <div class="section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Supporting documents
+        </div>
+        <p class="doc-note">Enter the file names of documents you have ready. You'll be prompted to upload the actual files after submission.</p>
+        <div class="grid2">
+          <div class="field">
+            <label>Certified Omang copy</label>
+            <input type="text" id="idDoc" placeholder="omang_copy.pdf">
+          </div>
+          <div class="field">
+            <label>Academic transcripts</label>
+            <input type="text" id="transcriptDoc" placeholder="transcript.pdf">
+          </div>
+          <div class="field">
+            <label>Admission / acceptance letter</label>
+            <input type="text" id="admissionDoc" placeholder="admission_letter.pdf">
+          </div>
+          <div class="field">
+            <label>Proof of income (if applicable)</label>
+            <input type="text" id="incomeDoc" placeholder="payslip.pdf">
+          </div>
+        </div>
+
+        <div class="review-box">
+          <div class="review-title disp">Review</div>
+          <div class="review-line"><span>Applicant</span><span id="reviewName">—</span></div>
+          <div class="review-line"><span>Sponsorship</span><span id="reviewSponsorship">—</span></div>
+          <div class="review-line"><span>Institution</span><span id="reviewInstitution">—</span></div>
+          <div class="review-line"><span>Programme</span><span id="reviewProgramme">—</span></div>
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <button type="button" class="btn btn-ghost" id="backBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back
+        </button>
+        <button type="button" class="btn btn-primary" id="nextBtn">
+          Next
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button type="button" class="btn btn-gold" id="submitBtn" style="display:none;">
+          Submit application
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="confirmView" style="display:none; padding:56px 24px;">
+  <div class="confirm">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <h2 class="disp">Application submitted</h2>
+    <p>Your reference number is</p>
+    <div class="ref mono" id="refNumber">DTEF-0000-00000</div>
+    <p style="margin-top:14px;">Keep this reference for your records. You can track its status any time under "My applications".</p>
+    <button type="button" class="btn btn-primary" id="anotherBtn" style="margin-top:22px;">Submit another application</button>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-note">Department of Tertiary Education Financing — sponsorship applications for Botswana.</p>
+</footer>
+
+<script>
+  var TOTAL_STEPS = 4;
+  var currentStep = 1;
+
+  var sponsorshipNames = {
+    "1": "Debswana Merit Scholarship",
+    "2": "DTEF Local Tertiary Grant",
+    "3": "BIUST Science Excellence Award",
+    "4": "BEC Vocational Trust Bursary",
+    "5": "Stanbic Future Leaders Fund",
+    "6": "Ministry of Health Nursing Sponsorship",
+    "7": "Botho Community Access Award",
+    "8": "Okavango Conservation Research Grant"
+  };
+
+  var stepTitles = {
+    1: "PERSONAL DETAILS",
+    2: "ACADEMIC BACKGROUND",
+    3: "SPONSORSHIP & PROGRAMME",
+    4: "SUPPORTING DOCUMENTS"
+  };
+
+  function renderGauge() {
+    var gauge = document.getElementById('gauge');
+    gauge.innerHTML = '';
+    for (var i = 0; i < TOTAL_STEPS; i++) {
+      var filled = i < currentStep;
+      var isCurrent = i === currentStep - 1;
+      var size = isCurrent ? 26 : 20;
+      var color = filled ? '#3E8FC4' : 'rgba(33,31,26,0.22)';
+      var fill = filled ? '#3E8FC4' : 'none';
+      var svg = '<svg class="drop" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="' + fill + '" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69s6 6.5 6 10.5a6 6 0 0 1-12 0c0-4 6-10.5 6-10.5z"/></svg>';
+      gauge.innerHTML += svg;
+    }
+  }
+
+  function showStep(step) {
+    document.querySelectorAll('.step-panel').forEach(function (panel) {
+      panel.style.display = (parseInt(panel.getAttribute('data-step')) === step) ? 'block' : 'none';
+    });
+    document.getElementById('stepLabel').textContent = 'STEP ' + step + ' OF ' + TOTAL_STEPS + ' — ' + stepTitles[step];
+    document.getElementById('backBtn').disabled = (step === 1);
+    document.getElementById('nextBtn').style.display = (step < TOTAL_STEPS) ? 'inline-flex' : 'none';
+    document.getElementById('submitBtn').style.display = (step === TOTAL_STEPS) ? 'inline-flex' : 'none';
+    renderGauge();
+    if (step === TOTAL_STEPS) updateReview();
+    window.scrollTo({ top: document.querySelector('.page-head').offsetTop - 20, behavior: 'smooth' });
+  }
+
+  function validateCurrentStep() {
+    var panel = document.querySelector('.step-panel[data-step="' + currentStep + '"]');
+    var valid = true;
+    panel.querySelectorAll('.field[data-required]').forEach(function (field) {
+      var input = field.querySelector('input, select, textarea');
+      var value = input.value.trim();
+      var ok = value.length > 0;
+      if (input.id === 'email' && ok) {
+        ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+      if (input.id === 'motivation' && ok) {
+        ok = value.length > 10;
+      }
+      field.classList.toggle('invalid', !ok);
+      if (!ok) valid = false;
+    });
+    return valid;
+  }
+
+  function updateReview() {
+    document.getElementById('reviewName').textContent = document.getElementById('fullName').value || '—';
+    var sid = document.getElementById('sponsorshipId').value;
+    document.getElementById('reviewSponsorship').textContent = sponsorshipNames[sid] || '—';
+    document.getElementById('reviewInstitution').textContent = document.getElementById('institution').value || '—';
+    document.getElementById('reviewProgramme').textContent = document.getElementById('programme').value || '—';
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    if (!validateCurrentStep()) return;
+    if (currentStep < TOTAL_STEPS) {
+      currentStep++;
+      showStep(currentStep);
+    }
+  });
+
+  document.getElementById('backBtn').addEventListener('click', function () {
+    if (currentStep > 1) {
+      currentStep--;
+      showStep(currentStep);
+    }
+  });
+
+  function generateRef() {
+    var rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    var tail = Date.now().toString().slice(-5);
+    return 'DTEF-' + rand + '-' + tail;
+  }
+
+  document.getElementById('submitBtn').addEventListener('click', function () {
+    if (!validateCurrentStep()) return;
+    var ref = generateRef();
+    document.getElementById('refNumber').textContent = ref;
+
+    // No backend is connected yet — wire this submission up to your API.
+    var application = {
+      ref: ref,
+      fullName: document.getElementById('fullName').value,
+      omang: document.getElementById('omang').value,
+      email: document.getElementById('email').value,
+      sponsorshipId: document.getElementById('sponsorshipId').value,
+      institution: document.getElementById('institution').value,
+      programme: document.getElementById('programme').value,
+      createdAt: Date.now()
+    };
+    console.log('Application ready to submit:', application);
+
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('confirmView').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('anotherBtn').addEventListener('click', function () {
+    document.querySelectorAll('.step-panel input, .step-panel select, .step-panel textarea').forEach(function (el) {
+      if (el.tagName === 'SELECT') el.selectedIndex = 0;
+      else el.value = '';
+    });
+    document.querySelectorAll('.field').forEach(function (f) { f.classList.remove('invalid'); });
+    currentStep = 1;
+    showStep(currentStep);
+    document.getElementById('confirmView').style.display = 'none';
+    document.getElementById('formView').style.display = 'block';
+  });
+
+  showStep(currentStep);
+</script>
+
+</body>
+</html>
